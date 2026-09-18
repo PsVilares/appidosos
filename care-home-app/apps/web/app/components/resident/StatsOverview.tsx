@@ -29,7 +29,7 @@ function MoodSparkline({ trend }: { trend: { date: string; mood: number }[] }) {
         opacity="0.7"
       />
       {trend.map((t, i) => {
-        const [x, y] = points[i].split(',').map(Number)
+        const [x, y] = points[i]!.split(',').map(Number)
         return (
           <circle key={i} cx={x} cy={y} r="2" fill="#0d9488" opacity="0.8" />
         )

@@ -30,6 +30,7 @@ const MEAL_LABEL: Record<MealStatus, string> = {
 }
 
 const SEVERITY_STYLE: Record<string, string> = {
+  critical: 'bg-red-200 text-red-900 border-red-400 font-semibold',
   high: 'bg-red-100 text-red-700 border-red-200',
   medium: 'bg-amber-100 text-amber-700 border-amber-200',
   low: 'bg-blue-100 text-blue-700 border-blue-200',
@@ -51,7 +52,7 @@ function initials(first: string, last: string) {
 
 function ResidentCard({ resident }: { resident: ResidentSummary }) {
   const { todayRecord: rec, recentOccurrences: occs } = resident
-  const highOccs = occs.filter((o) => o.severity === 'high')
+  const highOccs = occs.filter((o) => o.severity === 'high' || o.severity === 'critical')
   const hasRecord = rec !== null
 
   return (

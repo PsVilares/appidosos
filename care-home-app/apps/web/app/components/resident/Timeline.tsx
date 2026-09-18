@@ -22,12 +22,13 @@ const OCC_TYPE_LABEL: Record<string, string> = {
   behavioral: 'Behavioural', health: 'Health concern', other: 'Other',
 }
 const OCC_SEVERITY_STYLE: Record<string, string> = {
+  critical: 'bg-red-100 border-red-400 text-red-900 font-semibold',
   high: 'bg-red-50 border-red-200 text-red-700',
   medium: 'bg-amber-50 border-amber-200 text-amber-700',
   low: 'bg-blue-50 border-blue-200 text-blue-700',
 }
 const OCC_SEVERITY_DOT: Record<string, string> = {
-  high: 'bg-red-400', medium: 'bg-amber-400', low: 'bg-blue-400',
+  critical: 'bg-red-600', high: 'bg-red-400', medium: 'bg-amber-400', low: 'bg-blue-400',
 }
 
 function formatDate(dateStr: string) {
@@ -71,7 +72,7 @@ function DailyRecordCard({ entry }: { entry: Extract<TimelineEntry, { kind: 'rec
         <div className="flex items-center gap-2">
           <span className="text-xs text-gray-400">by {caregiverName}</span>
           <a
-            href={`/residents/${r.elderly_id}/daily-record/${r.id}/edit`}
+            href={`/residents/${r.resident_id}/daily-record/${r.id}/edit`}
             className="text-xs text-gray-300 hover:text-teal-600 transition-colors"
             title="Edit record"
           >
@@ -180,7 +181,7 @@ function groupByDate(entries: TimelineEntry[]): Map<string, TimelineEntry[]> {
   const map = new Map<string, TimelineEntry[]>()
   for (const entry of entries) {
     const date = entry.kind === 'occurrence'
-      ? entry.data.occurred_at.split('T')[0]
+      ? entry.data.occurred_at.split('T')[0]!
       : entry.date
     if (!map.has(date)) map.set(date, [])
     map.get(date)!.push(entry)

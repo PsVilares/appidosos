@@ -1,0 +1,17 @@
+node_modules/
+.next/
+out/
+dist/
+.turbo/
+.env
+.env.local
+.env.*.local
+*.tsbuildinfo
+.DS_Store
+npm-debug.log*
+
+# Working artifacts from the original AI-assisted scaffold, already unpacked into apps/web/app/
+files.zip
+files2.zip
+files3.zip
+unzipped/

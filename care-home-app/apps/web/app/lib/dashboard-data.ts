@@ -23,7 +23,7 @@ export type ResidentSummary = {
   recentOccurrences: {
     id: string
     type: string
-    severity: 'low' | 'medium' | 'high'
+    severity: 'low' | 'medium' | 'high' | 'critical'
     occurred_at: string
   }[]
 }
@@ -42,43 +42,43 @@ export async function getResidentsDashboard(): Promise<ResidentSummary[]> {
   const today = new Date().toISOString().split('T')[0]
   const sevenDaysAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString()
 
-  const [{ data: elderly }, { data: records }, { data: occurrences }] = await Promise.all([
+  const [{ data: residents }, { data: records }, { data: occurrences }] = await Promise.all([
     supabase
-      .from('elderly')
+      .from('resident')
       .select('id, first_name, last_name, date_of_birth, room_number, photo_url')
       .order('last_name'),
 
     supabase
       .from('daily_record')
-      .select('id, elderly_id, mood, breakfast, lunch, dinner, hydration_ml, hygiene_done, physical_activity, notes')
+      .select('id, resident_id, mood, breakfast, lunch, dinner, hydration_ml, hygiene_done, physical_activity, notes')
       .eq('date', today),
 
     supabase
       .from('occurrence')
-      .select('id, elderly_id, type, severity, occurred_at')
+      .select('id, resident_id, type, severity, occurred_at')
       .gte('occurred_at', sevenDaysAgo)
       .order('occurred_at', { ascending: false }),
   ])
 
-  if (!elderly) return []
+  if (!residents) return []
 
-  const recordsByElderly = Object.fromEntries(
-    (records ?? []).map((r) => [r.elderly_id, r])
+  const recordsByResident = Object.fromEntries(
+    (records ?? []).map((r) => [r.resident_id, r])
   )
 
-  const occurrencesByElderly: Record<string, typeof occurrences> = {}
+  const occurrencesByResident: Record<string, typeof occurrences> = {}
   for (const occ of occurrences ?? []) {
-    if (!occurrencesByElderly[occ.elderly_id]) {
-      occurrencesByElderly[occ.elderly_id] = []
+    if (!occurrencesByResident[occ.resident_id]) {
+      occurrencesByResident[occ.resident_id] = []
     }
-    occurrencesByElderly[occ.elderly_id]!.push(occ)
+    occurrencesByResident[occ.resident_id]!.push(occ)
   }
 
-  return elderly.map((e) => ({
+  return residents.map((e) => ({
     ...e,
     age: calcAge(e.date_of_birth),
-    todayRecord: recordsByElderly[e.id] ?? null,
-    recentOccurrences: occurrencesByElderly[e.id] ?? [],
+    todayRecord: recordsByResident[e.id] ?? null,
+    recentOccurrences: occurrencesByResident[e.id] ?? [],
   }))
 }
 
@@ -86,7 +86,7 @@ export async function getDashboardStats(residents: ResidentSummary[]) {
   const total = residents.length
   const recordedToday = residents.filter((r) => r.todayRecord !== null).length
   const withAlerts = residents.filter((r) =>
-    r.recentOccurrences.some((o) => o.severity === 'high')
+    r.recentOccurrences.some((o) => o.severity === 'high' || o.severity === 'critical')
   ).length
   const lowMood = residents.filter(
     (r) => r.todayRecord && r.todayRecord.mood <= 2

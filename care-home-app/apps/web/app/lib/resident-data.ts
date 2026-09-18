@@ -59,12 +59,12 @@ export async function getResidentTimeline(residentId: string): Promise<{
   const thirtyDaysAgo = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString()
 
   const [
-    { data: elderly },
+    { data: residentRow },
     { data: records },
     { data: occurrences },
   ] = await Promise.all([
     supabase
-      .from('elderly')
+      .from('resident')
       .select('id, first_name, last_name, date_of_birth, room_number, photo_url')
       .eq('id', residentId)
       .single(),
@@ -75,7 +75,7 @@ export async function getResidentTimeline(residentId: string): Promise<{
         *,
         caregiver:caregiver_id (first_name, last_name)
       `)
-      .eq('elderly_id', residentId)
+      .eq('resident_id', residentId)
       .gte('date', thirtyDaysAgo.split('T')[0])
       .order('date', { ascending: false }),
 
@@ -85,14 +85,14 @@ export async function getResidentTimeline(residentId: string): Promise<{
         *,
         caregiver:caregiver_id (first_name, last_name)
       `)
-      .eq('elderly_id', residentId)
+      .eq('resident_id', residentId)
       .gte('occurred_at', thirtyDaysAgo)
       .order('occurred_at', { ascending: false }),
   ])
 
-  if (!elderly) return { resident: null, timeline: [], stats: emptyStats() }
+  if (!residentRow) return { resident: null, timeline: [], stats: emptyStats() }
 
-  const resident: ResidentProfile = { ...elderly, age: calcAge(elderly.date_of_birth) }
+  const resident: ResidentProfile = { ...residentRow, age: calcAge(residentRow.date_of_birth) }
 
   // Merge and sort timeline entries by date descending
   const recordEntries: TimelineRecord[] = (records ?? []).map((r) => ({
@@ -136,7 +136,7 @@ export async function getResidentTimeline(residentId: string): Promise<{
       ? Math.round((r.filter((x) => x.physical_activity).length / r.length) * 100)
       : 0,
     occurrenceCount: occurrences?.length ?? 0,
-    highSeverityCount: occurrences?.filter((o) => o.severity === 'high').length ?? 0,
+    highSeverityCount: occurrences?.filter((o) => o.severity === 'high' || o.severity === 'critical').length ?? 0,
   }
 
   return { resident, timeline, stats }
