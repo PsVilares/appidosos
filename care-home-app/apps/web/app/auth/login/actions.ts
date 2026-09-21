@@ -75,5 +75,5 @@ export async function signInWithMagicLink(
 export async function signOut() {
   const supabase = createClient()
   await supabase.auth.signOut()
-  redirect('/login')
+  redirect('/auth/login')
 }

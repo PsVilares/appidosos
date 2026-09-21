@@ -24,12 +24,12 @@ export async function UserMenu() {
   return (
     <div className="flex items-center gap-3">
       <div className="text-right hidden sm:block">
-        <p className="text-sm font-medium text-gray-800 leading-tight">{name}</p>
+        <p className="text-sm font-medium text-gray-800 dark:text-gray-200 leading-tight">{name}</p>
         {caregiver?.role && (
-          <p className="text-xs text-gray-400 capitalize">{caregiver.role}</p>
+          <p className="text-xs text-gray-400 dark:text-gray-500 capitalize">{caregiver.role}</p>
         )}
       </div>
-      <div className="w-8 h-8 rounded-full bg-teal-100 text-teal-700 flex items-center justify-center text-xs font-semibold">
+      <div className="w-8 h-8 rounded-full bg-teal-100 dark:bg-teal-900/50 text-teal-700 dark:text-teal-400 flex items-center justify-center text-xs font-semibold">
         {initials}
       </div>
       <SignOutButton />

@@ -10,7 +10,7 @@ export function SignOutButton() {
   function handleSignOut() {
     startTransition(async () => {
       await fetch('/auth/signout', { method: 'POST' })
-      router.push('/login')
+      router.push('/auth/login')
       router.refresh()
     })
   }
@@ -21,7 +21,7 @@ export function SignOutButton() {
       disabled={isPending}
       aria-label="Sign out"
       title="Sign out"
-      className="p-1.5 rounded-lg text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors disabled:opacity-50"
+      className="p-1.5 rounded-lg text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors disabled:opacity-50"
     >
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
         <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>

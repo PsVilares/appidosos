@@ -17,8 +17,8 @@ export default async function DashboardPage() {
       {/* Page header */}
       <div className="flex items-start justify-between mb-6 gap-4">
         <div>
-          <h1 className="text-xl font-semibold text-gray-900">Residents</h1>
-          <p className="text-sm text-gray-400 mt-0.5">{today}</p>
+          <h1 className="text-xl font-semibold text-gray-900 dark:text-gray-100">Residents</h1>
+          <p className="text-sm text-gray-400 dark:text-gray-500 mt-0.5">{today}</p>
         </div>
         <a
           href="/residents/new"

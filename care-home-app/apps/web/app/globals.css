@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+/* Manual, class-based dark mode: toggled by adding/removing `.dark` on <html>,
+   controlled by the ThemeToggle component + the no-flash script in layout.tsx. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 html, body {
   height: 100%;
 }
@@ -7,4 +11,9 @@ html, body {
 body {
   background-color: #f9fafb;
   color: #111827;
+}
+
+html.dark body {
+  background-color: #0a0e14;
+  color: #e5e7eb;
 }

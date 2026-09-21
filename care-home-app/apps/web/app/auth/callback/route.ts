@@ -8,7 +8,7 @@ export async function GET(request: NextRequest) {
   const next = searchParams.get('next') ?? '/'
 
   if (!code) {
-    return NextResponse.redirect(`${origin}/login?error=missing_code`)
+    return NextResponse.redirect(`${origin}/auth/login?error=missing_code`)
   }
 
   const cookieStore = await cookies()
@@ -31,7 +31,7 @@ export async function GET(request: NextRequest) {
 
   if (error) {
     console.error('[auth/callback] exchangeCodeForSession error:', error.message)
-    return NextResponse.redirect(`${origin}/login?error=auth_error`)
+    return NextResponse.redirect(`${origin}/auth/login?error=auth_error`)
   }
 
   // Verify this user has a caregiver profile
@@ -45,7 +45,7 @@ export async function GET(request: NextRequest) {
 
     if (!caregiver) {
       await supabase.auth.signOut()
-      return NextResponse.redirect(`${origin}/login?error=no_caregiver`)
+      return NextResponse.redirect(`${origin}/auth/login?error=no_caregiver`)
     }
   }
 
