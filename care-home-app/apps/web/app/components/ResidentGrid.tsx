@@ -1,3 +1,5 @@
+'use client'
+
 import type { ResidentSummary } from '@/lib/dashboard-data'
 import type { MealStatus, MoodLevel } from '@/lib/types'
 
